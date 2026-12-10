@@ -1,9 +1,6 @@
-import { createContext } from "react";
+import { createContext } from 'react';
 
-export const ActionsContext = createContext(
-    {
-        scan: null,
-        write: null,
-        setActions:()=>{}
-    }
-);
+export const ActionsContext = createContext({
+  actions: { scan: null, write: null },
+  setActions: () => {},
+});
