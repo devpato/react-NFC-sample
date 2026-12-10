@@ -1,8 +1,15 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders the Scan and Write actions', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /nfc tool/i })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Scan' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Write' })).toBeInTheDocument();
+});
+
+test('tells the user when Web NFC is not supported', () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole('button', { name: 'Scan' }));
+  expect(screen.getByRole('alert')).toHaveTextContent(/not supported/i);
 });
